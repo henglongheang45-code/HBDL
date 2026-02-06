@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Wedding Invitation | Long & Leak</title>
+    
+    <!-- Local Fonts -->
+    <!-- Khmer Fonts - Fixed Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Battambang:wght@100;300;400;700;900&family=Moulpali&display=swap" rel="stylesheet">
+
+    <style>
+        /* Font fallback stack for Khmer */
+        :root {
+            --font-khmer: 'Battambang', 'Khmer OS', 'Khmer OS Content', 'Khmer', 'Moul', sans-serif;
+            --font-khmer-header: 'Angkor', 'Khmer OS Muol', 'Moul', var(--font-khmer);
+            --font-khmer-script: 'Moulpali', 'Angkor', var(--font-khmer);
+        }
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-background">
+            <img src="assets/Image/inv_bg_1.jpeg" alt="Loading Background" id="loaderBgImage">
+        </div>
+        <div class="loader-overlay"></div>
+        <div class="loader-content">
+            <div class="loader-text">រីករាយថ្ងៃកំណើត</div>
+            <div class="loader-text">ថ្ងៃទី១ ខែកក្កដា ឆ្នាំ២០២៦</div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="background-effects">
+        <div class="bokeh-container" id="bokehContainer"></div>
+        <div class="orbs-container" id="orbsContainer"></div>
+        <div class="petals-container" id="petalsContainer"></div>
+        <div class="light-rays">
+            <div class="ray"></div>
+        </div>
+        <div class="ken-burns-overlay"></div>
+    </div>
+
+    <!-- Intro Section -->
+    <section class="intro-section" id="introSection">
+        <div class="intro-background">
+            <img src="assets/Image/inv_bg_1.jpeg" 
+                 alt="Wedding Background" 
+                 class="intro-image"
+                 onerror="this.style.display='none'; document.querySelector('.intro-section').style.background='linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)'">
+        </div>
+        
+        <div class="intro-content">
+            <div class="intro-text fade-in-up">
+                <div class="ornament"></div>
+                
+                <h4 class="moulpali-r">រីករាយថ្ងៃកំណើតកាតឿ</h4>
+                <h4 class="battambang-thin">ថ្ងៃទី១ ខែកក្កដា ឆ្នាំ២០២៦</h4>
+                
+                <div>
+                    <h1 class="script-text">
+                        សូត្រ <span class="ampersand"></span>​ស្រីល័ក្ខ
+                    </h1>
+                </div>
+                
+                <p class="battambang-regular">
+                    ទោះចាស់ពិតមែនតែខួបកំណើតនៅតែធ្វើធម្មតា<br>
+                    នៅថ្ងៃទី១ ខែកក្កដា ឆ្នាំ២០២៦
+                </p>
+                
+                <div class="divider"></div>
+            </div>
+            
+            <button class="btn scale-in" onclick="playVideoAndOpen()">
+                <span>ចុចបន្ត</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Video Overlay -->
+    <div class="video-overlay" id="videoOverlay">
+        <div class="video-container">
+            <video id="invitationVideo" playsinline>
+                <source src="assets/video/my bg.mp4" type="video/mp4">
+                <!-- Fallback for other formats -->
+                <source src="assets/video/my bg.mp4" type="video/webm">
+                Your browser does not support the video tag.
+            </video>
+            <button class="skip-video" onclick="skipVideo()">មើលសិនហូវ >></button>
+        </div>
+    </div>
+
+    <!-- Full Invitation Content (Hidden) -->
+    <div class="invitation-content" id="invitationContent">
+        <button class="close-btn" onclick="closeInvitation()">×</button>
+        <!-- Floating particles -->
+        <div class="invitation-particles" id="invitationParticles"></div>
+        <div class="content-container">
+            <div class="ornament"></div>
+            <h4 class="moulpali-r" style="font-size: 2rem; margin-bottom: 1rem;">រីករាយថ្ងៃកំណើតទៅកាន់</h4>
+            
+            <div class="script-text" style="font-size: 3rem; margin: 2rem 0;">
+                សូត្រ <span class="ampersand"></span> ​ស្រីល័ក្ខ
+            </div>
+
+            <p class="battambang-regular" style="font-size: 1.2rem;">
+            រីករាយថ្ងៃកំណើត! ឆ្នាំនេះ បំណងប្រាថ្នារបស់ខ្ញុំសម្រាប់អ្នកគឺអ្នកឃើញខ្លួនអ្នកតាមរយៈភ្នែករបស់ខ្ញុំ
+            —ជាមនុស្សម្នាក់ដែលមានសក្តានុពលគ្មានដែនកំណត់ និងបេះដូងដែលធ្វើឱ្យពិភពលោកកាន់តែប្រសើរឡើង។
+             សូមឱ្យឆ្នាំនេះនាំអ្នកឱ្យខិតទៅជិតគ្រប់សុបិនដែលអ្នកកំពុងតែប្រាថ្នា
+            </p>
+
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">ថ្ងៃ</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">ម៉ោង</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">នាទី</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">វិនាទី</span>
+                </div>
+            </div>
+                    <!-- Gallery Section -->
+        <div class="gallery-section">
+            <div class="gallery-header">
+                <h3 class="gallery-title">រូបភាព</h3>
+                <p class="gallery-subtitle">OUR CHERISHED MEMORIES</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/Image/Image_1.jpg" alt="Couple Photo 1" onerror="this.src='https://via.placeholder.com/400x600/e8ddd8/8b1538?text=Photo+1'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/Image/Image_2.jpg" alt="Couple Photo 2" onerror="this.src='https://via.placeholder.com/400x600/e8ddd8/8b1538?text=Photo+2'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/Image/Image_3.jpg" alt="Couple Photo 3" onerror="this.src='https://via.placeholder.com/400x300/e8ddd8/8b1538?text=Photo+3'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/Image/Image_4.jpg" alt="Couple Photo 4" onerror="this.src='https://via.placeholder.com/400x600/e8ddd8/8b1538?text=Photo+4'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/Image/Image_5.jpg" alt="Couple Photo 5" onerror="this.src='https://via.placeholder.com/400x300/e8ddd8/8b1538?text=Photo+5'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="assets/Image/Image_6.jpg" alt="Couple Photo 6" onerror="this.src='https://via.placeholder.com/400x300/e8ddd8/8b1538?text=Photo+6'">
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="gallery-lightbox" id="galleryLightbox" onclick="closeLightbox()">
+            <span class="gallery-lightbox-close">&times;</span>
+            <img src="" alt="Full size" id="lightboxImage">
+        </div>
+            <div class="detail-card">
+                <div class="calendar-icon">📅</div>
+                <div class="date-large">01 ខែកក្កដា 2026</div>
+                <div class="time-location battambang-regular">
+                    <strong>វេលាម៉ោង ៩:០០ យប់</strong><br>
+                    ភោជនីយដ្ឋាននៅផ្ទះ😒<br>
+                    ផ្លូវលេខ ១០៣,ទួលសង្កែ១ ខណ្ឌឫស្សីកែវ, រាជធានីភ្នំពេញ
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h4 class="moulpali-r" style="margin-bottom: 2rem; color: var(--secondary-color);">ផែនទីទីតាំង</h4>
+                <div class="map-container" id="mapContainer">
+                    <p style="color: rgba(255,255,255,0.6);">
+                        🗺️ បើកផែនទី<br>
+                        <small style="display: block; margin-top: 1rem; font-size: 0.9rem;">
+                            (ចុចដើម្បីមើលទីតាំងក្នុង Google Maps)
+                        </small>
+                    </p>
+                </div>
+                <button class="btn" onclick="openMap()" style="margin-top: 1rem;">
+                    បើកផែនទីក្នុង Google Maps
+                </button>
+            </div>
+
+            <div class="detail-card">
+                <h4 class="moulpali-r" style="margin-bottom: 2rem; color: var(--secondary-color);">NoobieGamer</h4>
+                <p class="battambang-regular" style="margin-bottom: 2rem;">
+                    សូមឆ្លើយតបមុនថ្ងៃទី ០១ កក្កដា ២០២៦<br>
+                    តាមរយៈលេខទូរស័ព្ទខាងក្រោម៖
+                </p>
+                <button class="btn" onclick="callPhone()" style="margin: 0.5rem;">
+                    ទំនាក់ទំនងលេខ <br>អត់ប្រាប់ទុកឪ្យឆ្ងល់
+                </button>
+            </div>
+
+            <div class="divider" style="margin: 4rem auto;"></div>
+            <p class="battambang-regular" style="font-style: italic; opacity: 0.8;">
+                "ធ្វើខួបហើយចិញ្ចឹមហេងឡុងផង"
+            </p>
+        </div>
+            <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+            <span class="music-icon" id="musicIcon">▶</span>
+        </button>
+        <audio id="bgMusic" preload="auto" loop playsinline>
+            <source src="assets/music/ALL3RGY_សូរិយា_អេតាសុីវិល.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
